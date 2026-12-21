@@ -293,13 +293,73 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <!-- Left: Menu Selection -->
+                <!-- Left: Structured 4-Step Takoyaki POS Builder -->
                 <div class="lg:col-span-7 xl:col-span-8 space-y-4">
-                    <!-- Category Pills -->
-                    <div class="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar" id="pos-categories"></div>
+                    <!-- STEP 1: PILIHAN SET -->
+                    <div class="bg-white p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">1</span>
+                                Pilihan Set Takoyaki
+                            </h3>
+                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Wajib Pilih</span>
+                        </div>
+                        <div id="pos-sets-grid" class="grid grid-cols-3 gap-3"></div>
+                    </div>
 
-                    <!-- Menu Grid -->
-                    <div id="pos-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+                    <!-- STEP 2: PILIHAN INTI -->
+                    <div class="bg-white p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">2</span>
+                                Pilihan Inti
+                            </h3>
+                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Wajib Pilih</span>
+                        </div>
+                        <div id="pos-inti-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+                    </div>
+
+                    <!-- STEP 3: PILIHAN TOPPING MAYO (ORI / PEDAS) -->
+                    <div class="bg-white p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">3</span>
+                                Pilihan Topping Mayo
+                            </h3>
+                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Ori / Pedas</span>
+                        </div>
+                        <div id="pos-mayo-grid" class="grid grid-cols-2 gap-3"></div>
+                    </div>
+
+                    <!-- STEP 4: OPTIONAL ADD-ON / CUSTOMIZE -->
+                    <div class="bg-white p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-full bg-moshi-yellow text-moshi-brown text-sm flex items-center justify-center border-2 border-moshi-brown">4</span>
+                                Optional Add-On (Topping)
+                            </h3>
+                            <button onclick="resetBuilderAddons()" class="text-xs font-extrabold text-moshi-red hover:underline">Reset Normal</button>
+                        </div>
+                        <div id="pos-addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                    </div>
+
+                    <!-- ADD TO ORDER BAR -->
+                    <div class="bg-gradient-to-r from-moshi-yellow to-amber-300 p-4 card-3d flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="min-w-0 text-center sm:text-left">
+                            <p class="text-[11px] font-extrabold uppercase text-moshi-brown/80">Ringkasan Pilihan Semasa</p>
+                            <p id="builder-summary-text" class="font-display font-bold text-base text-moshi-brown leading-snug">-</p>
+                        </div>
+                        <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-center">
+                            <div class="flex items-center bg-white rounded-xl border-2 border-moshi-brown overflow-hidden">
+                                <button onclick="changeBuilderQty(-1)" class="px-3 py-2 font-extrabold text-moshi-red hover:bg-red-50">-</button>
+                                <span id="builder-qty" class="w-8 text-center font-extrabold text-sm text-moshi-brown">1</span>
+                                <button onclick="changeBuilderQty(1)" class="px-3 py-2 font-extrabold text-green-700 hover:bg-green-50">+</button>
+                            </div>
+                            <button onclick="addBuiltItemToCart()" class="flex-1 sm:flex-none px-5 py-2.5 bg-gradient-to-r from-moshi-red to-moshi-orange text-white font-display font-bold text-base btn-3d whitespace-nowrap">
+                                <span id="builder-add-btn-text" class="brand-outline">➕ TAMBAH (RM 5.00)</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Right: Cart & Checkout -->
@@ -966,22 +1026,23 @@
     <div id="modal-menuitem" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
             <div class="bg-moshi-orange p-4 text-white flex justify-between items-center">
-                <h3 class="font-display font-bold text-lg">🐙 Tambah Menu POS</h3>
+                <h3 class="font-display font-bold text-lg">🐙 Tambah Set Takoyaki</h3>
                 <button onclick="closeModal('modal-menuitem')" class="text-white text-2xl leading-none">&times;</button>
             </div>
             <div class="p-5 space-y-3">
-                <input type="text" id="mnu-name" placeholder="Nama Menu (cth: Takoyaki Sotong 6pcs)" class="w-full px-3 py-2 rounded-xl border text-sm">
+                <input type="text" id="mnu-name" placeholder="Nama Set (cth: Set 15 Biji)" class="w-full px-3 py-2 rounded-xl border text-sm">
                 <div class="grid grid-cols-2 gap-2">
-                    <select id="mnu-cat" class="px-3 py-2 rounded-xl border text-sm bg-white">
-                        <option>Takoyaki</option>
-                        <option>Party Box</option>
-                        <option>Add-on</option>
-                        <option>Minuman</option>
-                    </select>
-                    <input type="number" id="mnu-price" step="0.50" placeholder="Harga (RM)" class="px-3 py-2 rounded-xl border text-sm font-bold">
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 mb-1">Harga Original (RM)</label>
+                        <input type="number" id="mnu-price-ori" step="0.50" placeholder="cth: 15.00" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-gray-500 mb-1">Harga Pedas (RM)</label>
+                        <input type="number" id="mnu-price-spicy" step="0.50" placeholder="cth: 18.00" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
+                    </div>
                 </div>
-                <input type="text" id="mnu-emoji" placeholder="Emoji Ikon (cth: 🐙, 🧀, 🥤)" value="🐙" class="w-full px-3 py-2 rounded-xl border text-sm">
-                <button onclick="saveMenuItem()" class="w-full py-3 rounded-xl bg-moshi-orange text-white font-bold text-sm">Tambah ke Menu</button>
+                <input type="text" id="mnu-emoji" placeholder="Emoji Ikon (cth: 🐙, 🔥, 🎉)" value="🐙" class="w-full px-3 py-2 rounded-xl border text-sm">
+                <button onclick="saveMenuItem()" class="w-full py-3 rounded-xl bg-moshi-orange text-white font-bold text-sm">Tambah Set ke POS</button>
             </div>
         </div>
     </div>
@@ -1030,25 +1091,16 @@
                 bizName: 'Moshi Moshi Takoyaki',
                 ssm: '202603123456 (003456789-M)',
                 phone: '012-345 6789',
-                tagline: 'SEDAP & PANAS! MELETUP DI MULUT!',
+                tagline: 'TAKOYAKI PANAS, HATI PUAS!',
                 address: 'Lot 12, Jalan Komersial, Batu Caves, 68100 Selangor',
                 bank: 'Maybank: 5123 4567 8901 (Moshi Moshi Takoyaki)',
                 logoBase64: '',
                 commissions: { WalkIn: 0, GrabFood: 30, Foodpanda: 30, ShopeeFood: 25 }
             },
-            menu: [
-                { id: 'm1', name: 'Takoyaki Sotong (4pcs)', cat: 'Takoyaki', price: 6.00, emoji: '🐙' },
-                { id: 'm2', name: 'Takoyaki Sotong (6pcs)', cat: 'Takoyaki', price: 8.50, emoji: '🐙' },
-                { id: 'm3', name: 'Takoyaki Ketam (6pcs)', cat: 'Takoyaki', price: 8.00, emoji: '🦀' },
-                { id: 'm4', name: 'Takoyaki Ayam Cheese (6pcs)', cat: 'Takoyaki', price: 9.00, emoji: '🍗' },
-                { id: 'm5', name: 'Takoyaki Udang (6pcs)', cat: 'Takoyaki', price: 9.50, emoji: '🍤' },
-                { id: 'm6', name: 'Takoyaki Mix All (6pcs)', cat: 'Takoyaki', price: 9.00, emoji: '🔥' },
-                { id: 'm7', name: 'Party Box Mix (12pcs)', cat: 'Party Box', price: 16.00, emoji: '🎉' },
-                { id: 'm8', name: 'Family Jumbo Box (20pcs)', cat: 'Party Box', price: 25.00, emoji: '🍱' },
-                { id: 'm9', name: 'Extra Cheese Leleh', cat: 'Add-on', price: 2.00, emoji: '🧀' },
-                { id: 'm10', name: 'Extra Bonito Flakes', cat: 'Add-on', price: 1.50, emoji: '✨' },
-                { id: 'm11', name: 'Teh Ais Kaw', cat: 'Minuman', price: 3.50, emoji: '🧋' },
-                { id: 'm12', name: 'Air Mineral', cat: 'Minuman', price: 2.00, emoji: '💧' }
+            menuSets: [
+                { id: 'set5', name: '5 Biji', priceOri: 5.00, priceSpicy: 6.00, emoji: '🐙' },
+                { id: 'set10', name: '10 Biji', priceOri: 10.00, priceSpicy: 12.00, emoji: '🔥' },
+                { id: 'set25', name: '25 Biji', priceOri: 23.00, priceSpicy: 26.00, emoji: '🎉' }
             ],
             sales: [],
             expenses: [
@@ -1087,19 +1139,46 @@
         let appState = loadState();
         let currentTab = 'pos';
         let dashPeriod = 'today';
-        let posCategory = 'Semua';
         let posChannel = 'WalkIn';
         let cart = [];
         let selectedPayMethod = 'Tunai';
         let docFilter = 'ALL';
         let activePreviewDoc = null;
 
+        // POS 4-Step Builder Constants & State
+        const INTI_OPTIONS = [
+            { id: 'Udang', label: 'Udang', emoji: '🍤' },
+            { id: 'Sotong', label: 'Sotong', emoji: '🐙' },
+            { id: 'Sosej Ayam', label: 'Sosej Ayam', emoji: '🌭' },
+            { id: 'Crabstik', label: 'Crabstik', emoji: '🦀' },
+            { id: 'Campur / Mix', label: 'Campur / Mix', emoji: '🔥' }
+        ];
+        const ADDON_ITEMS = ['Bonito', 'Mayo', 'Seaweed', 'Tako Sauce'];
+        const ADDON_LEVELS = ['Normal', 'Extra', 'Less', 'No'];
+
+        let posBuilder = {
+            setId: 'set5',
+            inti: 'Sotong',
+            mayo: 'Original', // 'Original' | 'Pedas'
+            addons: { Bonito: 'Normal', Mayo: 'Normal', Seaweed: 'Normal', 'Tako Sauce': 'Normal' },
+            qty: 1
+        };
+
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (!raw) return JSON.parse(JSON.stringify(defaultState));
                 const parsed = JSON.parse(raw);
-                return { ...defaultState, ...parsed, settings: { ...defaultState.settings, ...(parsed.settings || {}) } };
+                const merged = {
+                    ...defaultState,
+                    ...parsed,
+                    settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+                };
+                // Ensure new poster menuSets exist (migrate away from old drink/flat menu)
+                if (!Array.isArray(merged.menuSets) || !merged.menuSets.length) {
+                    merged.menuSets = JSON.parse(JSON.stringify(defaultState.menuSets));
+                }
+                return merged;
             } catch (err) {
                 console.error('Error loading state:', err);
                 return JSON.parse(JSON.stringify(defaultState));
@@ -1373,31 +1452,86 @@
         }
 
         /* =====================================================================
-           6. POS & CASHIER SYSTEM
+           6. POS & CASHIER SYSTEM (4-STEP STRUCTURED BUILDER)
         ===================================================================== */
         function renderPOS() {
-            // Categories
-            const cats = ['Semua', ...new Set(appState.menu.map(m => m.cat))];
-            document.getElementById('pos-categories').innerHTML = cats.map(c => `
-                <button onclick="setPosCategory('${c}')" class="px-4 py-2 text-xs font-extrabold whitespace-nowrap btn-3d-sm ${posCategory === c ? 'bg-moshi-red text-white' : 'bg-white text-moshi-brown hover:bg-moshi-lightyellow'}">
-                    ${c}
-                </button>
-            `).join('');
+            // Ensure selected setId is valid
+            if (!appState.menuSets.find(s => s.id === posBuilder.setId) && appState.menuSets.length) {
+                posBuilder.setId = appState.menuSets[0].id;
+            }
+            const activeSet = appState.menuSets.find(s => s.id === posBuilder.setId) || appState.menuSets[0];
 
-            // Menu Grid
-            const filtered = posCategory === 'Semua' ? appState.menu : appState.menu.filter(m => m.cat === posCategory);
-            document.getElementById('pos-menu-grid').innerHTML = filtered.map(m => `
-                <button onclick="addToCart('${m.id}')" class="bg-white p-4 menu-card-3d text-left flex flex-col justify-between h-full">
-                    <div class="flex items-start justify-between gap-2 mb-2.5">
-                        <span class="text-3xl">${m.emoji || '🐙'}</span>
-                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-moshi-lightyellow border border-moshi-brown text-moshi-brown">${m.cat}</span>
+            // 1. Render Pilihan Set
+            document.getElementById('pos-sets-grid').innerHTML = appState.menuSets.map(s => {
+                const isSelected = posBuilder.setId === s.id;
+                return `
+                    <button onclick="selectPosSet('${s.id}')" class="p-3.5 text-center menu-card-3d ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
+                        <div class="text-2xl mb-1">${s.emoji || '🐙'}</div>
+                        <div class="font-display font-bold text-base sm:text-lg text-moshi-brown leading-tight">${s.name}</div>
+                        <div class="mt-1.5 space-y-0.5">
+                            <div class="text-[11px] font-extrabold text-moshi-red">Ori: ${fmtRM(s.priceOri)}</div>
+                            <div class="text-[11px] font-extrabold text-orange-700">Pedas: ${fmtRM(s.priceSpicy)}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            // 2. Render Pilihan Inti
+            document.getElementById('pos-inti-grid').innerHTML = INTI_OPTIONS.map(it => {
+                const isSelected = posBuilder.inti === it.id;
+                return `
+                    <button onclick="selectPosInti('${it.id}')" class="p-3 text-center menu-card-3d flex flex-col items-center justify-center gap-1 ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
+                        <span class="text-2xl">${it.emoji}</span>
+                        <span class="font-extrabold text-xs text-moshi-brown leading-tight">${it.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 3. Render Pilihan Topping Mayo (Original / Pedas)
+            const mayoOpts = [
+                { id: 'Original', label: 'Original Mayo', emoji: '🟡', price: activeSet ? activeSet.priceOri : 0, desc: 'Rasa asli klasik' },
+                { id: 'Pedas', label: 'Pedas / Spicy Mayo', emoji: '🌶️', price: activeSet ? activeSet.priceSpicy : 0, desc: 'Pedas berapi padu!' }
+            ];
+            document.getElementById('pos-mayo-grid').innerHTML = mayoOpts.map(m => {
+                const isSelected = posBuilder.mayo === m.id;
+                return `
+                    <button onclick="selectPosMayo('${m.id}')" class="p-3.5 text-left menu-card-3d flex items-center justify-between gap-2 ${isSelected ? (m.id === 'Pedas' ? 'bg-red-100' : 'bg-moshi-yellow') : 'bg-white'}">
+                        <div>
+                            <div class="font-display font-bold text-base text-moshi-brown flex items-center gap-1.5">
+                                <span>${m.emoji}</span><span>${m.label}</span>
+                            </div>
+                            <div class="text-[11px] font-semibold text-gray-600">${m.desc}</div>
+                        </div>
+                        <div class="font-display font-bold text-lg text-moshi-red shrink-0">${fmtRM(m.price)}</div>
+                    </button>
+                `;
+            }).join('');
+
+            // 4. Render Optional Add-On (Extra / Less / No)
+            document.getElementById('pos-addons-list').innerHTML = ADDON_ITEMS.map(item => {
+                const currentLvl = posBuilder.addons[item] || 'Normal';
+                return `
+                    <div class="p-2.5 bg-moshi-cream rounded-2xl border-2 border-moshi-brown/30 flex flex-col gap-1.5">
+                        <span class="text-xs font-extrabold text-moshi-brown">${item}</span>
+                        <div class="grid grid-cols-4 gap-1">
+                            ${ADDON_LEVELS.map(lvl => {
+                                const active = currentLvl === lvl;
+                                let activeStyle = 'bg-moshi-brown text-white';
+                                if (active && lvl === 'Extra') activeStyle = 'bg-green-600 text-white';
+                                if (active && lvl === 'Less') activeStyle = 'bg-moshi-orange text-white';
+                                if (active && lvl === 'No') activeStyle = 'bg-moshi-red text-white';
+                                return `
+                                    <button onclick="setBuilderAddon('${item}', '${lvl}')" class="py-1.5 rounded-lg text-[11px] font-extrabold border border-moshi-brown/40 transition ${active ? activeStyle : 'bg-white text-gray-600 hover:bg-orange-50'}">
+                                        ${lvl}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
                     </div>
-                    <div>
-                        <h4 class="font-extrabold text-sm text-moshi-brown leading-snug">${m.name}</h4>
-                        <p class="font-display font-bold text-lg text-moshi-red mt-1">${fmtRM(m.price)}</p>
-                    </div>
-                </button>
-            `).join('');
+                `;
+            }).join('');
+
+            updateBuilderSummary();
 
             // Channels
             const chList = [
@@ -1423,17 +1557,53 @@
             updateDrawerDisplays();
         }
 
-        function setPosCategory(c) { posCategory = c; renderPOS(); }
-        function setPosChannel(ch) { posChannel = ch; renderPOS(); }
-
-        function addToCart(menuId) {
-            const item = appState.menu.find(m => m.id === menuId);
-            if (!item) return;
-            const existing = cart.find(c => c.id === menuId);
-            if (existing) existing.qty++;
-            else cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
-            renderCart();
+        function selectPosSet(id) { posBuilder.setId = id; renderPOS(); }
+        function selectPosInti(inti) { posBuilder.inti = inti; renderPOS(); }
+        function selectPosMayo(mayo) { posBuilder.mayo = mayo; renderPOS(); }
+        function setBuilderAddon(item, level) { posBuilder.addons[item] = level; renderPOS(); }
+        function resetBuilderAddons() {
+            ADDON_ITEMS.forEach(i => posBuilder.addons[i] = 'Normal');
+            renderPOS();
         }
+        function changeBuilderQty(delta) {
+            posBuilder.qty = Math.max(1, posBuilder.qty + delta);
+            updateBuilderSummary();
+        }
+
+        function getBuilderDetails() {
+            const set = appState.menuSets.find(s => s.id === posBuilder.setId) || appState.menuSets[0];
+            const unitPrice = posBuilder.mayo === 'Pedas' ? set.priceSpicy : set.priceOri;
+            const customAddons = ADDON_ITEMS
+                .filter(k => posBuilder.addons[k] && posBuilder.addons[k] !== 'Normal')
+                .map(k => `${posBuilder.addons[k]} ${k}`);
+            const addonText = customAddons.length ? ` [${customAddons.join(', ')}]` : '';
+            const fullName = `Takoyaki ${set.name} (${posBuilder.inti} • ${posBuilder.mayo})${addonText}`;
+            return { set, unitPrice, fullName, addonText };
+        }
+
+        function updateBuilderSummary() {
+            const d = getBuilderDetails();
+            document.getElementById('builder-qty').textContent = posBuilder.qty;
+            document.getElementById('builder-summary-text').textContent = d.fullName;
+            document.getElementById('builder-add-btn-text').textContent = `➕ TAMBAH (${fmtRM(d.unitPrice * posBuilder.qty)})`;
+        }
+
+        function addBuiltItemToCart() {
+            const d = getBuilderDetails();
+            const compositeId = `${d.set.id}|${posBuilder.inti}|${posBuilder.mayo}|${d.addonText}`;
+            const existing = cart.find(c => c.id === compositeId);
+            if (existing) {
+                existing.qty += posBuilder.qty;
+            } else {
+                cart.push({ id: compositeId, name: d.fullName, price: d.unitPrice, qty: posBuilder.qty });
+            }
+            posBuilder.qty = 1;
+            resetBuilderAddons();
+            renderCart();
+            showToast(`Ditambah: ${d.fullName}`);
+        }
+
+        function setPosChannel(ch) { posChannel = ch; renderPOS(); }
 
         function updateCartQty(menuId, delta) {
             const idx = cart.findIndex(c => c.id === menuId);
@@ -2309,15 +2479,14 @@
             document.getElementById('set-comm-panda').value = s.commissions.Foodpanda;
             document.getElementById('set-comm-shopee').value = s.commissions.ShopeeFood;
 
-            document.getElementById('settings-menu-list').innerHTML = appState.menu.map(m => `
+            document.getElementById('settings-menu-list').innerHTML = appState.menuSets.map(m => `
                 <div class="py-2.5 flex items-center justify-between text-xs">
                     <div>
                         <span class="mr-1.5">${m.emoji || '🐙'}</span>
                         <span class="font-bold text-gray-800">${m.name}</span>
-                        <span class="text-gray-400 ml-1">(${m.cat})</span>
                     </div>
                     <div class="flex items-center gap-3">
-                        <span class="font-bold text-moshi-red">${fmtRM(m.price)}</span>
+                        <span class="font-bold text-moshi-red">Ori: ${fmtRM(m.priceOri)} | Pedas: ${fmtRM(m.priceSpicy)}</span>
                         <button onclick="deleteMenuItem('${m.id}')" class="text-gray-400 hover:text-red-600 font-bold">✕</button>
                     </div>
                 </div>
@@ -2361,29 +2530,32 @@
 
         function openMenuItemModal() {
             document.getElementById('mnu-name').value = '';
-            document.getElementById('mnu-price').value = '';
+            document.getElementById('mnu-price-ori').value = '';
+            document.getElementById('mnu-price-spicy').value = '';
             openModal('modal-menuitem');
         }
 
         function saveMenuItem() {
             const name = document.getElementById('mnu-name').value.trim();
-            const price = parseFloat(document.getElementById('mnu-price').value) || 0;
-            if (!name || price <= 0) return showToast('Masukkan nama menu & harga!', 'error');
-            appState.menu.push({
-                id: 'm_' + Date.now(),
+            const priceOri = parseFloat(document.getElementById('mnu-price-ori').value) || 0;
+            const priceSpicy = parseFloat(document.getElementById('mnu-price-spicy').value) || priceOri;
+            if (!name || priceOri <= 0) return showToast('Masukkan nama set & harga!', 'error');
+            appState.menuSets.push({
+                id: 'set_' + Date.now(),
                 name,
-                cat: document.getElementById('mnu-cat').value,
-                price,
+                priceOri,
+                priceSpicy,
                 emoji: document.getElementById('mnu-emoji').value.trim() || '🐙'
             });
             saveState();
             closeModal('modal-menuitem');
             renderSettings();
-            showToast('Menu baru ditambah ke POS!');
+            showToast('Set baru ditambah ke POS!');
         }
 
         function deleteMenuItem(id) {
-            appState.menu = appState.menu.filter(m => m.id !== id);
+            if (appState.menuSets.length <= 1) return showToast('Sekurang-kurangnya 1 set perlu dikekalkan.', 'error');
+            appState.menuSets = appState.menuSets.filter(m => m.id !== id);
             saveState();
             renderSettings();
         }
@@ -2429,7 +2601,7 @@
             reader.onload = function (e) {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (!parsed.settings || !parsed.menu) throw new Error('Invalid format');
+                    if (!parsed.settings) throw new Error('Invalid format');
                     appState = parsed;
                     saveState();
                     renderLogos();
