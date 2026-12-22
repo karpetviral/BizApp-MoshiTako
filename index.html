@@ -50,6 +50,10 @@
             background-color: #FFFDF5;
             color: #1F2937;
             -webkit-tap-highlight-color: transparent;
+            overflow-wrap: break-word;
+        }
+        * {
+            box-sizing: border-box;
         }
         .font-display {
             font-family: 'Fredoka', sans-serif;
@@ -128,24 +132,18 @@
 
     <!-- ==================== TOP HEADER BAR (ALL SCREENS WITH BURGER ICON) ==================== -->
     <div class="sticky top-0 z-30 p-3 pb-0 bg-moshi-cream/90 backdrop-blur-sm">
-        <header class="max-w-[1600px] mx-auto bg-gradient-to-r from-moshi-red via-red-600 to-moshi-orange text-white px-4 py-3 flex items-center justify-between card-3d">
-            <div class="flex items-center gap-3">
-                <button onclick="toggleSidebar()" class="p-2.5 bg-moshi-yellow text-moshi-brown hover:bg-amber-300 btn-3d-sm" aria-label="Buka Menu">
+        <header class="max-w-[1600px] mx-auto bg-gradient-to-r from-moshi-red via-red-600 to-moshi-orange text-white px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 card-3d">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <button onclick="toggleSidebar()" class="p-2.5 bg-moshi-yellow text-moshi-brown hover:bg-amber-300 btn-3d-sm shrink-0" aria-label="Buka Menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <div onclick="switchTab('pos')" class="cursor-pointer flex items-center gap-2.5">
-                    <div class="app-logo-container w-11 h-11 rounded-full bg-moshi-yellow border-[2.5px] border-moshi-brown overflow-hidden flex items-center justify-center shrink-0 shadow"></div>
-                    <div>
-                        <h1 class="font-display font-bold text-xl leading-tight tracking-wide brand-outline">Moshi Moshi</h1>
-                        <p class="text-[10px] font-extrabold text-moshi-lightyellow uppercase tracking-widest leading-none">TAKOYAKI POS SYSTEM</p>
+                <div onclick="switchTab('pos')" class="cursor-pointer flex items-center gap-2.5 min-w-0">
+                    <div class="app-logo-container w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-moshi-yellow border-[2.5px] border-moshi-brown overflow-hidden flex items-center justify-center shrink-0 shadow"></div>
+                    <div class="min-w-0">
+                        <h1 class="font-display font-bold text-lg sm:text-xl leading-tight tracking-wide brand-outline truncate">Moshi Moshi</h1>
+                        <p class="text-[10px] font-extrabold text-moshi-lightyellow uppercase tracking-wider sm:tracking-widest leading-none truncate">TAKOYAKI POS SYSTEM</p>
                     </div>
                 </div>
-            </div>
-            <div class="flex items-center gap-2.5">
-                <button onclick="openCashDrawerModal()" class="cursor-pointer text-xs sm:text-sm font-extrabold px-3.5 py-2 bg-moshi-yellow text-moshi-brown hover:bg-amber-300 btn-3d-sm flex items-center gap-1.5">
-                    <span>💵</span>
-                    <span id="mobile-shift-badge">Laci: RM 0.00</span>
-                </button>
             </div>
         </header>
     </div>
@@ -206,37 +204,37 @@
 
             <!-- KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div class="bg-white p-5 card-3d flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Jualan Kasar</p>
-                        <h3 id="kpi-sales" class="font-display font-bold text-2xl md:text-3xl text-gray-900 mt-1">RM 0.00</h3>
-                        <p id="kpi-sales-count" class="text-xs text-green-600 font-semibold mt-1">0 transaksi</p>
+                <div class="bg-white p-4 sm:p-5 card-3d flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider truncate">Jualan Kasar</p>
+                        <h3 id="kpi-sales" class="font-display font-bold text-xl sm:text-2xl text-gray-900 mt-1 break-words">RM 0.00</h3>
+                        <p id="kpi-sales-count" class="text-xs text-green-600 font-semibold mt-1 truncate">0 transaksi</p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-red-50 border-2 border-moshi-brown text-moshi-red flex items-center justify-center text-2xl">💰</div>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-red-50 border-2 border-moshi-brown text-moshi-red flex items-center justify-center text-xl sm:text-2xl shrink-0">💰</div>
                 </div>
-                <div class="bg-white p-5 card-3d flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Perbelanjaan</p>
-                        <h3 id="kpi-expenses" class="font-display font-bold text-2xl md:text-3xl text-gray-900 mt-1">RM 0.00</h3>
-                        <p id="kpi-commission" class="text-xs text-orange-600 font-semibold mt-1">Komisen: RM 0.00</p>
+                <div class="bg-white p-4 sm:p-5 card-3d flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider truncate">Perbelanjaan</p>
+                        <h3 id="kpi-expenses" class="font-display font-bold text-xl sm:text-2xl text-gray-900 mt-1 break-words">RM 0.00</h3>
+                        <p id="kpi-commission" class="text-xs text-orange-600 font-semibold mt-1 break-words">Komisen: RM 0.00</p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-orange-50 border-2 border-moshi-brown text-moshi-orange flex items-center justify-center text-2xl">📉</div>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-orange-50 border-2 border-moshi-brown text-moshi-orange flex items-center justify-center text-xl sm:text-2xl shrink-0">📉</div>
                 </div>
-                <div class="bg-white p-5 card-3d flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">Untung Bersih (P&L)</p>
-                        <h3 id="kpi-profit" class="font-display font-bold text-2xl md:text-3xl text-green-600 mt-1">RM 0.00</h3>
-                        <p id="kpi-margin" class="text-xs text-gray-500 font-medium mt-1">Margin: 0%</p>
+                <div class="bg-white p-4 sm:p-5 card-3d flex items-center justify-between gap-3">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-bold text-gray-500 uppercase tracking-wider truncate">Untung Bersih (P&L)</p>
+                        <h3 id="kpi-profit" class="font-display font-bold text-xl sm:text-2xl text-green-600 mt-1 break-words">RM 0.00</h3>
+                        <p id="kpi-margin" class="text-xs text-gray-500 font-medium mt-1 truncate">Margin: 0%</p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-green-50 border-2 border-moshi-brown text-green-600 flex items-center justify-center text-2xl">📈</div>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-green-50 border-2 border-moshi-brown text-green-600 flex items-center justify-center text-xl sm:text-2xl shrink-0">📈</div>
                 </div>
-                <div class="bg-gradient-to-br from-moshi-yellow to-amber-300 p-5 card-3d flex items-center justify-between text-moshi-brown">
-                    <div>
-                        <p class="text-xs font-extrabold uppercase tracking-wider opacity-80">Laci Tunai (Cash)</p>
-                        <h3 id="kpi-drawer" class="font-display font-bold text-2xl md:text-3xl mt-1">RM 0.00</h3>
+                <div class="bg-gradient-to-br from-moshi-yellow to-amber-300 p-4 sm:p-5 card-3d flex items-center justify-between gap-3 text-moshi-brown">
+                    <div class="min-w-0 flex-1">
+                        <p class="text-xs font-extrabold uppercase tracking-wider opacity-80 truncate">Laci Tunai (Cash)</p>
+                        <h3 id="kpi-drawer" class="font-display font-bold text-xl sm:text-2xl mt-1 break-words">RM 0.00</h3>
                         <button onclick="openCashDrawerModal()" class="text-xs font-bold underline mt-1 hover:opacity-80">Urus Laci Tunai →</button>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-white/80 border-2 border-moshi-brown flex items-center justify-center text-2xl">💵</div>
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/80 border-2 border-moshi-brown flex items-center justify-center text-xl sm:text-2xl shrink-0">💵</div>
                 </div>
             </div>
 
@@ -280,82 +278,82 @@
         <!-- ==================== TAB 2: POS & CASHIER (MAIN PAGE) ==================== -->
         <section id="tab-pos" class="tab-section space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                    <h2 class="font-display font-bold text-2xl md:text-3xl text-moshi-brown">Kaunter POS & Cashier 🧾</h2>
+                <div class="min-w-0">
+                    <h2 class="font-display font-bold text-2xl md:text-3xl text-moshi-brown leading-tight">Kaunter POS & Cashier 🧾</h2>
                     <p class="text-xs sm:text-sm text-gray-500 font-medium">Pilih menu untuk tambah ke pesanan. Sokong Walk-in & Delivery.</p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openCashDrawerModal()" class="px-4 py-2.5 bg-moshi-yellow hover:bg-amber-400 text-moshi-brown font-extrabold text-sm flex items-center gap-2 btn-3d">
-                        <span>💵 Laci Tunai</span>
-                        <span id="pos-drawer-val" class="bg-white px-2.5 py-0.5 rounded-lg border-2 border-moshi-brown text-xs">RM 0.00</span>
+                <div class="flex flex-wrap items-center gap-2 max-w-full">
+                    <button onclick="openCashDrawerModal()" class="px-3.5 py-2 bg-moshi-yellow hover:bg-amber-400 text-moshi-brown font-extrabold text-xs sm:text-sm flex items-center gap-2 btn-3d max-w-full">
+                        <span class="shrink-0">💵 Laci Tunai</span>
+                        <span id="pos-drawer-val" class="bg-white px-2 py-0.5 rounded-lg border-2 border-moshi-brown text-xs truncate">RM 0.00</span>
                     </button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
                 <!-- Left: Structured 4-Step Takoyaki POS Builder -->
-                <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                <div class="lg:col-span-7 xl:col-span-8 space-y-4 min-w-0">
                     <!-- STEP 1: PILIHAN SET -->
-                    <div class="bg-white p-4 card-3d space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">1</span>
-                                Pilihan Set Takoyaki
+                    <div class="bg-white p-3.5 sm:p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-moshi-brown flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown shrink-0">1</span>
+                                <span class="truncate">Pilihan Set Takoyaki</span>
                             </h3>
-                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Wajib Pilih</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold text-moshi-orange uppercase shrink-0">Wajib Pilih</span>
                         </div>
-                        <div id="pos-sets-grid" class="grid grid-cols-3 gap-3"></div>
+                        <div id="pos-sets-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
                     </div>
 
                     <!-- STEP 2: PILIHAN INTI -->
-                    <div class="bg-white p-4 card-3d space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">2</span>
-                                Pilihan Inti
+                    <div class="bg-white p-3.5 sm:p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-moshi-brown flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown shrink-0">2</span>
+                                <span class="truncate">Pilihan Inti</span>
                             </h3>
-                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Wajib Pilih</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold text-moshi-orange uppercase shrink-0">Wajib Pilih</span>
                         </div>
-                        <div id="pos-inti-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+                        <div id="pos-inti-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5"></div>
                     </div>
 
                     <!-- STEP 3: PILIHAN TOPPING MAYO (ORI / PEDAS) -->
-                    <div class="bg-white p-4 card-3d space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown">3</span>
-                                Pilihan Topping Mayo
+                    <div class="bg-white p-3.5 sm:p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-moshi-brown flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-moshi-red text-white text-sm flex items-center justify-center border-2 border-moshi-brown shrink-0">3</span>
+                                <span class="truncate">Pilihan Topping Mayo</span>
                             </h3>
-                            <span class="text-[11px] font-extrabold text-moshi-orange uppercase">Ori / Pedas</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold text-moshi-orange uppercase shrink-0">Ori / Pedas</span>
                         </div>
-                        <div id="pos-mayo-grid" class="grid grid-cols-2 gap-3"></div>
+                        <div id="pos-mayo-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
                     </div>
 
                     <!-- STEP 4: OPTIONAL ADD-ON / CUSTOMIZE -->
-                    <div class="bg-white p-4 card-3d space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="font-display font-bold text-lg text-moshi-brown flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-full bg-moshi-yellow text-moshi-brown text-sm flex items-center justify-center border-2 border-moshi-brown">4</span>
-                                Optional Add-On (Topping)
+                    <div class="bg-white p-3.5 sm:p-4 card-3d space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-display font-bold text-base sm:text-lg text-moshi-brown flex items-center gap-2 min-w-0">
+                                <span class="w-7 h-7 rounded-full bg-moshi-yellow text-moshi-brown text-sm flex items-center justify-center border-2 border-moshi-brown shrink-0">4</span>
+                                <span class="truncate">Optional Add-On (Topping)</span>
                             </h3>
-                            <button onclick="resetBuilderAddons()" class="text-xs font-extrabold text-moshi-red hover:underline">Reset Normal</button>
+                            <button onclick="resetBuilderAddons()" class="text-xs font-extrabold text-moshi-red hover:underline shrink-0">Reset Normal</button>
                         </div>
                         <div id="pos-addons-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                     </div>
 
                     <!-- ADD TO ORDER BAR -->
-                    <div class="bg-gradient-to-r from-moshi-yellow to-amber-300 p-4 card-3d flex flex-col sm:flex-row items-center justify-between gap-3">
-                        <div class="min-w-0 text-center sm:text-left">
+                    <div class="bg-gradient-to-r from-moshi-yellow to-amber-300 p-3.5 sm:p-4 card-3d flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="min-w-0 w-full sm:flex-1 text-center sm:text-left">
                             <p class="text-[11px] font-extrabold uppercase text-moshi-brown/80">Ringkasan Pilihan Semasa</p>
-                            <p id="builder-summary-text" class="font-display font-bold text-base text-moshi-brown leading-snug">-</p>
+                            <p id="builder-summary-text" class="font-display font-bold text-sm sm:text-base text-moshi-brown leading-snug break-words">-</p>
                         </div>
-                        <div class="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-center">
-                            <div class="flex items-center bg-white rounded-xl border-2 border-moshi-brown overflow-hidden">
+                        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 w-full sm:w-auto justify-center">
+                            <div class="flex items-center bg-white rounded-xl border-2 border-moshi-brown overflow-hidden shrink-0">
                                 <button onclick="changeBuilderQty(-1)" class="px-3 py-2 font-extrabold text-moshi-red hover:bg-red-50">-</button>
                                 <span id="builder-qty" class="w-8 text-center font-extrabold text-sm text-moshi-brown">1</span>
                                 <button onclick="changeBuilderQty(1)" class="px-3 py-2 font-extrabold text-green-700 hover:bg-green-50">+</button>
                             </div>
-                            <button onclick="addBuiltItemToCart()" class="flex-1 sm:flex-none px-5 py-2.5 bg-gradient-to-r from-moshi-red to-moshi-orange text-white font-display font-bold text-base btn-3d whitespace-nowrap">
+                            <button onclick="addBuiltItemToCart()" class="flex-1 sm:flex-none px-3.5 sm:px-5 py-2.5 bg-gradient-to-r from-moshi-red to-moshi-orange text-white font-display font-bold text-sm sm:text-base btn-3d leading-tight text-center">
                                 <span id="builder-add-btn-text" class="brand-outline">➕ TAMBAH (RM 5.00)</span>
                             </button>
                         </div>
@@ -363,13 +361,13 @@
                 </div>
 
                 <!-- Right: Cart & Checkout -->
-                <div class="lg:col-span-5 xl:col-span-4 bg-white overflow-hidden sticky top-24 card-3d">
-                    <div class="bg-gradient-to-r from-moshi-red to-moshi-orange text-white p-4 border-b-[3px] border-moshi-brown flex items-center justify-between">
-                        <h3 class="font-display font-bold text-xl flex items-center gap-2 brand-outline">🛒 Pesanan Semasa</h3>
-                        <button onclick="clearCart()" class="text-xs bg-moshi-yellow text-moshi-brown hover:bg-amber-300 px-3 py-1.5 font-extrabold btn-3d-sm">Kosongkan</button>
+                <div class="lg:col-span-5 xl:col-span-4 bg-white overflow-hidden lg:sticky lg:top-24 card-3d min-w-0">
+                    <div class="bg-gradient-to-r from-moshi-red to-moshi-orange text-white p-3.5 sm:p-4 border-b-[3px] border-moshi-brown flex items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-lg sm:text-xl flex items-center gap-2 brand-outline truncate">🛒 Pesanan Semasa</h3>
+                        <button onclick="clearCart()" class="text-xs bg-moshi-yellow text-moshi-brown hover:bg-amber-300 px-3 py-1.5 font-extrabold btn-3d-sm shrink-0">Kosongkan</button>
                     </div>
 
-                    <div class="p-4 space-y-4">
+                    <div class="p-3.5 sm:p-4 space-y-4">
                         <!-- Channel Selector -->
                         <div>
                             <label class="block text-xs font-extrabold text-moshi-brown uppercase mb-2">Saluran Jualan</label>
@@ -384,13 +382,13 @@
                         </div>
 
                         <!-- Discount & Notes -->
-                        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t-2 border-orange-100">
-                            <div>
-                                <label class="block text-[11px] font-extrabold text-moshi-brown mb-1">Diskaun (RM)</label>
+                        <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-2 border-t-2 border-orange-100">
+                            <div class="min-w-0">
+                                <label class="block text-[11px] font-extrabold text-moshi-brown mb-1 truncate">Diskaun (RM)</label>
                                 <input type="number" id="pos-discount" min="0" step="0.50" value="0" oninput="renderCart()" class="w-full px-3 py-2 rounded-xl border-2 border-moshi-brown text-sm font-bold focus:outline-none focus:bg-moshi-lightyellow">
                             </div>
-                            <div>
-                                <label class="block text-[11px] font-extrabold text-moshi-brown mb-1">Pelanggan (Pilihan)</label>
+                            <div class="min-w-0">
+                                <label class="block text-[11px] font-extrabold text-moshi-brown mb-1 truncate">Pelanggan (Pilihan)</label>
                                 <select id="pos-customer" class="w-full px-2.5 py-2 rounded-xl border-2 border-moshi-brown text-sm font-semibold focus:outline-none bg-white">
                                     <option value="Walk-in Customer">Walk-in</option>
                                 </select>
@@ -398,23 +396,23 @@
                         </div>
 
                         <!-- Totals -->
-                        <div class="bg-moshi-cream p-4 space-y-1.5 card-3d-sm">
-                            <div class="flex justify-between text-xs font-semibold text-gray-600">
-                                <span>Subtotal</span>
-                                <span id="pos-subtotal" class="font-bold text-gray-800">RM 0.00</span>
+                        <div class="bg-moshi-cream p-3.5 sm:p-4 space-y-1.5 card-3d-sm">
+                            <div class="flex justify-between items-center gap-2 text-xs font-semibold text-gray-600">
+                                <span class="truncate">Subtotal</span>
+                                <span id="pos-subtotal" class="font-bold text-gray-800 shrink-0">RM 0.00</span>
                             </div>
-                            <div class="flex justify-between text-xs font-semibold text-gray-600" id="pos-commission-row">
-                                <span>Anggaran Komisen Platform</span>
-                                <span id="pos-commission-est" class="font-bold text-orange-600">-RM 0.00</span>
+                            <div class="flex justify-between items-center gap-2 text-xs font-semibold text-gray-600" id="pos-commission-row">
+                                <span class="truncate">Anggaran Komisen</span>
+                                <span id="pos-commission-est" class="font-bold text-orange-600 shrink-0">-RM 0.00</span>
                             </div>
-                            <div class="flex justify-between text-xl font-display font-bold text-moshi-brown pt-2 border-t-2 border-moshi-brown/20">
-                                <span>JUMLAH BAYAR</span>
-                                <span id="pos-total" class="text-moshi-red">RM 0.00</span>
+                            <div class="flex justify-between items-baseline gap-2 text-base sm:text-xl font-display font-bold text-moshi-brown pt-2 border-t-2 border-moshi-brown/20">
+                                <span class="truncate">JUMLAH BAYAR</span>
+                                <span id="pos-total" class="text-moshi-red shrink-0">RM 0.00</span>
                             </div>
                         </div>
 
                         <!-- Checkout Button -->
-                        <button onclick="openCheckoutModal()" class="w-full py-3.5 bg-gradient-to-r from-moshi-red to-moshi-orange hover:from-red-600 hover:to-orange-500 text-white font-display font-bold text-xl flex items-center justify-center gap-2 btn-3d">
+                        <button onclick="openCheckoutModal()" class="w-full py-3 sm:py-3.5 px-3 bg-gradient-to-r from-moshi-red to-moshi-orange hover:from-red-600 hover:to-orange-500 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-2 btn-3d">
                             <span class="brand-outline">💳 TERIMA BAYARAN</span>
                         </button>
                     </div>
@@ -601,9 +599,12 @@
 
         <!-- ==================== TAB 8: TETAPAN, MENU & PWA ==================== -->
         <section id="tab-settings" class="tab-section hidden space-y-6">
-            <div>
-                <h2 class="font-display font-bold text-2xl text-moshi-brown">Tetapan, Menu & PWA ⚙️</h2>
-                <p class="text-sm text-gray-500">Sesuaikan profil syarikat, muat naik logo rasmi, urus menu POS & backup data.</p>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h2 class="font-display font-bold text-2xl text-moshi-brown">Tetapan, Menu & PWA ⚙️</h2>
+                    <p class="text-sm text-gray-500">Sesuaikan profil syarikat, muat naik logo rasmi, urus menu POS & backup data.</p>
+                </div>
+                <span class="px-3.5 py-1.5 bg-moshi-yellow text-moshi-brown font-display font-bold text-xs tracking-wider uppercase btn-3d-sm shrink-0">Versi App: v1.3</span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -805,15 +806,15 @@
 
                 <div class="space-y-3 p-4 bg-gray-50 rounded-2xl">
                     <p class="text-xs font-bold text-gray-700 uppercase">Rekod Transaksi Laci</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <select id="drw-type" class="px-2.5 py-2 rounded-xl border text-xs font-bold bg-white">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <select id="drw-type" class="w-full px-2.5 py-2 rounded-xl border text-xs font-bold bg-white">
                             <option value="OPEN">Buka Shift (Float)</option>
                             <option value="IN">Duit Masuk (+)</option>
                             <option value="OUT">Duit Keluar (-)</option>
                             <option value="CLOSE">Tutup Shift</option>
                         </select>
-                        <input type="number" id="drw-amount" placeholder="RM" step="0.50" class="px-3 py-2 rounded-xl border text-sm font-bold">
-                        <input type="text" id="drw-note" placeholder="Catatan" class="px-3 py-2 rounded-xl border text-xs">
+                        <input type="number" id="drw-amount" placeholder="Jumlah (RM)" step="0.50" class="w-full px-3 py-2 rounded-xl border text-sm font-bold">
+                        <input type="text" id="drw-note" placeholder="Catatan" class="w-full px-3 py-2 rounded-xl border text-xs">
                     </div>
                     <button onclick="recordDrawerAction()" class="w-full py-2.5 rounded-xl bg-moshi-brown text-white font-bold text-xs hover:opacity-90">Simpan Rekod Laci</button>
                 </div>
@@ -1408,10 +1409,10 @@
                 { key: 'ShopeeFood', label: 'ShopeeFood', icon: '🧡', bg: 'bg-orange-50 border-orange-100 text-orange-700' }
             ];
             document.getElementById('chart-channels').innerHTML = chMeta.map(c => `
-                <div class="p-3.5 rounded-2xl border ${c.bg}">
+                <div class="p-3 rounded-2xl border min-w-0 ${c.bg}">
                     <div class="text-lg mb-1">${c.icon}</div>
-                    <p class="text-xs font-bold opacity-80">${c.label}</p>
-                    <p class="font-display font-bold text-base mt-0.5">${fmtRM(channels[c.key])}</p>
+                    <p class="text-xs font-bold opacity-80 truncate">${c.label}</p>
+                    <p class="font-display font-bold text-sm sm:text-base mt-0.5 break-words">${fmtRM(channels[c.key])}</p>
                 </div>
             `).join('');
 
@@ -1422,12 +1423,12 @@
                 lsEl.innerHTML = `<p class="text-xs text-green-600 font-semibold">✅ Semua stok bahan mentah mencukupi!</p>`;
             } else {
                 lsEl.innerHTML = lowStock.map(i => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl bg-red-50 border border-red-100">
-                        <div>
-                            <p class="text-xs font-bold text-gray-800">${i.name}</p>
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-red-50 border border-red-100">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-gray-800 truncate">${i.name}</p>
                             <p class="text-[11px] text-red-600 font-semibold">Baki: ${i.qty} ${i.unit} (Min: ${i.min})</p>
                         </div>
-                        <button onclick="quickPOFromInventory('${i.id}')" class="px-2.5 py-1 rounded-lg bg-moshi-red text-white text-[11px] font-bold hover:bg-red-700">Buat PO</button>
+                        <button onclick="quickPOFromInventory('${i.id}')" class="px-2.5 py-1 rounded-lg bg-moshi-red text-white text-[11px] font-bold hover:bg-red-700 shrink-0">Buat PO</button>
                     </div>
                 `).join('');
             }
@@ -1465,12 +1466,12 @@
             document.getElementById('pos-sets-grid').innerHTML = appState.menuSets.map(s => {
                 const isSelected = posBuilder.setId === s.id;
                 return `
-                    <button onclick="selectPosSet('${s.id}')" class="p-3.5 text-center menu-card-3d ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
-                        <div class="text-2xl mb-1">${s.emoji || '🐙'}</div>
-                        <div class="font-display font-bold text-base sm:text-lg text-moshi-brown leading-tight">${s.name}</div>
-                        <div class="mt-1.5 space-y-0.5">
-                            <div class="text-[11px] font-extrabold text-moshi-red">Ori: ${fmtRM(s.priceOri)}</div>
-                            <div class="text-[11px] font-extrabold text-orange-700">Pedas: ${fmtRM(s.priceSpicy)}</div>
+                    <button onclick="selectPosSet('${s.id}')" class="p-2 sm:p-3.5 text-center menu-card-3d min-w-0 flex flex-col items-center justify-between ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
+                        <div class="text-xl sm:text-2xl mb-0.5">${s.emoji || '🐙'}</div>
+                        <div class="font-display font-bold text-sm sm:text-lg text-moshi-brown leading-tight break-words w-full">${s.name}</div>
+                        <div class="mt-1.5 space-y-0.5 w-full">
+                            <div class="text-[10px] sm:text-xs font-extrabold text-moshi-red leading-tight break-words">Ori ${fmtRM(s.priceOri)}</div>
+                            <div class="text-[10px] sm:text-xs font-extrabold text-orange-700 leading-tight break-words">Pedas ${fmtRM(s.priceSpicy)}</div>
                         </div>
                     </button>
                 `;
@@ -1480,9 +1481,9 @@
             document.getElementById('pos-inti-grid').innerHTML = INTI_OPTIONS.map(it => {
                 const isSelected = posBuilder.inti === it.id;
                 return `
-                    <button onclick="selectPosInti('${it.id}')" class="p-3 text-center menu-card-3d flex flex-col items-center justify-center gap-1 ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
-                        <span class="text-2xl">${it.emoji}</span>
-                        <span class="font-extrabold text-xs text-moshi-brown leading-tight">${it.label}</span>
+                    <button onclick="selectPosInti('${it.id}')" class="p-2.5 sm:p-3 text-center menu-card-3d min-w-0 flex flex-col items-center justify-center gap-1 ${isSelected ? 'bg-moshi-yellow' : 'bg-white'}">
+                        <span class="text-xl sm:text-2xl">${it.emoji}</span>
+                        <span class="font-extrabold text-[11px] sm:text-xs text-moshi-brown leading-tight break-words w-full">${it.label}</span>
                     </button>
                 `;
             }).join('');
@@ -1495,14 +1496,14 @@
             document.getElementById('pos-mayo-grid').innerHTML = mayoOpts.map(m => {
                 const isSelected = posBuilder.mayo === m.id;
                 return `
-                    <button onclick="selectPosMayo('${m.id}')" class="p-3.5 text-left menu-card-3d flex items-center justify-between gap-2 ${isSelected ? (m.id === 'Pedas' ? 'bg-red-100' : 'bg-moshi-yellow') : 'bg-white'}">
-                        <div>
-                            <div class="font-display font-bold text-base text-moshi-brown flex items-center gap-1.5">
-                                <span>${m.emoji}</span><span>${m.label}</span>
+                    <button onclick="selectPosMayo('${m.id}')" class="p-3 sm:p-3.5 text-left menu-card-3d min-w-0 flex items-center justify-between gap-2 ${isSelected ? (m.id === 'Pedas' ? 'bg-red-100' : 'bg-moshi-yellow') : 'bg-white'}">
+                        <div class="min-w-0 flex-1">
+                            <div class="font-display font-bold text-sm sm:text-base text-moshi-brown flex items-center gap-1.5 leading-tight">
+                                <span class="shrink-0">${m.emoji}</span><span class="break-words">${m.label}</span>
                             </div>
-                            <div class="text-[11px] font-semibold text-gray-600">${m.desc}</div>
+                            <div class="text-[11px] font-semibold text-gray-600 mt-0.5 break-words">${m.desc}</div>
                         </div>
-                        <div class="font-display font-bold text-lg text-moshi-red shrink-0">${fmtRM(m.price)}</div>
+                        <div class="font-display font-bold text-base sm:text-lg text-moshi-red shrink-0">${fmtRM(m.price)}</div>
                     </button>
                 `;
             }).join('');
@@ -1511,8 +1512,8 @@
             document.getElementById('pos-addons-list').innerHTML = ADDON_ITEMS.map(item => {
                 const currentLvl = posBuilder.addons[item] || 'Normal';
                 return `
-                    <div class="p-2.5 bg-moshi-cream rounded-2xl border-2 border-moshi-brown/30 flex flex-col gap-1.5">
-                        <span class="text-xs font-extrabold text-moshi-brown">${item}</span>
+                    <div class="p-2.5 bg-moshi-cream rounded-2xl border-2 border-moshi-brown/30 flex flex-col gap-1.5 min-w-0">
+                        <span class="text-xs font-extrabold text-moshi-brown truncate">${item}</span>
                         <div class="grid grid-cols-4 gap-1">
                             ${ADDON_LEVELS.map(lvl => {
                                 const active = currentLvl === lvl;
@@ -1521,7 +1522,7 @@
                                 if (active && lvl === 'Less') activeStyle = 'bg-moshi-orange text-white';
                                 if (active && lvl === 'No') activeStyle = 'bg-moshi-red text-white';
                                 return `
-                                    <button onclick="setBuilderAddon('${item}', '${lvl}')" class="py-1.5 rounded-lg text-[11px] font-extrabold border border-moshi-brown/40 transition ${active ? activeStyle : 'bg-white text-gray-600 hover:bg-orange-50'}">
+                                    <button onclick="setBuilderAddon('${item}', '${lvl}')" class="px-1 py-1.5 rounded-lg text-[10px] sm:text-[11px] font-extrabold border border-moshi-brown/40 transition truncate ${active ? activeStyle : 'bg-white text-gray-600 hover:bg-orange-50'}">
                                         ${lvl}
                                     </button>
                                 `;
@@ -1541,7 +1542,7 @@
                 { id: 'ShopeeFood', label: '🧡 Shopee' }
             ];
             document.getElementById('pos-channel-btns').innerHTML = chList.map(ch => `
-                <button onclick="setPosChannel('${ch.id}')" class="py-2 px-2.5 text-xs font-extrabold btn-3d-sm ${posChannel === ch.id ? 'bg-moshi-yellow text-moshi-brown' : 'bg-gray-50 text-gray-600 hover:bg-orange-50'}">
+                <button onclick="setPosChannel('${ch.id}')" class="py-2 px-2 text-xs font-extrabold btn-3d-sm truncate ${posChannel === ch.id ? 'bg-moshi-yellow text-moshi-brown' : 'bg-gray-50 text-gray-600 hover:bg-orange-50'}">
                     ${ch.label}
                 </button>
             `).join('');
@@ -1634,10 +1635,10 @@
                 list.innerHTML = `<div class="py-8 text-center text-gray-400 text-xs">Tiada item dipilih.<br>Tekan menu di sebelah untuk mula.</div>`;
             } else {
                 list.innerHTML = cart.map(c => `
-                    <div class="py-2.5 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="text-xs font-bold text-gray-800 truncate">${c.name}</p>
-                            <p class="text-[11px] text-gray-500">${fmtRM(c.price)} × ${c.qty}</p>
+                    <div class="py-2.5 flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-gray-800 break-words leading-snug">${c.name}</p>
+                            <p class="text-[11px] text-gray-500 mt-0.5">${fmtRM(c.price)} × ${c.qty}</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button onclick="updateCartQty('${c.id}', -1)" class="w-7 h-7 rounded-lg bg-red-50 text-moshi-red font-bold text-sm hover:bg-red-100">-</button>
@@ -1765,9 +1766,7 @@
         ===================================================================== */
         function updateDrawerDisplays() {
             const bal = fmtRM(appState.drawer.balance);
-            const mb = document.getElementById('mobile-shift-badge');
             const pd = document.getElementById('pos-drawer-val');
-            if (mb) mb.textContent = `Laci: ${bal}`;
             if (pd) pd.textContent = bal;
         }
 
@@ -1775,12 +1774,12 @@
             document.getElementById('drw-float').textContent = fmtRM(appState.drawer.float);
             document.getElementById('drw-balance').textContent = fmtRM(appState.drawer.balance);
             document.getElementById('drw-logs').innerHTML = appState.drawer.logs.slice(0, 15).map(l => `
-                <div class="flex justify-between items-center p-2 rounded-lg bg-white border border-gray-100">
-                    <div>
-                        <span class="font-bold text-gray-800">[${l.type}]</span> <span class="text-gray-600">${l.note}</span>
+                <div class="flex justify-between items-center gap-2 p-2 rounded-lg bg-white border border-gray-100">
+                    <div class="min-w-0 flex-1">
+                        <span class="font-bold text-gray-800">[${l.type}]</span> <span class="text-gray-600 break-words">${l.note}</span>
                         <div class="text-[10px] text-gray-400">${l.date}</div>
                     </div>
-                    <span class="font-bold ${l.type === 'OUT' ? 'text-red-600' : 'text-green-600'}">${l.type === 'OUT' ? '-' : '+'}${fmtRM(l.amount)}</span>
+                    <span class="font-bold shrink-0 ${l.type === 'OUT' ? 'text-red-600' : 'text-green-600'}">${l.type === 'OUT' ? '-' : '+'}${fmtRM(l.amount)}</span>
                 </div>
             `).join('');
             openModal('modal-drawer');
@@ -2480,12 +2479,12 @@
             document.getElementById('set-comm-shopee').value = s.commissions.ShopeeFood;
 
             document.getElementById('settings-menu-list').innerHTML = appState.menuSets.map(m => `
-                <div class="py-2.5 flex items-center justify-between text-xs">
-                    <div>
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
                         <span class="mr-1.5">${m.emoji || '🐙'}</span>
                         <span class="font-bold text-gray-800">${m.name}</span>
                     </div>
-                    <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2.5 shrink-0">
                         <span class="font-bold text-moshi-red">Ori: ${fmtRM(m.priceOri)} | Pedas: ${fmtRM(m.priceSpicy)}</span>
                         <button onclick="deleteMenuItem('${m.id}')" class="text-gray-400 hover:text-red-600 font-bold">✕</button>
                     </div>
